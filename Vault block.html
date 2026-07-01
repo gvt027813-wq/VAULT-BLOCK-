@@ -1,0 +1,2279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Vault Blocks — Professional Game</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root{
+    --bg-0:#06070d;
+    --bg-1:#0c0e1a;
+    --panel:#11142280;
+    --border:#ffffff14;
+    --neon-a:#7c5cff;
+    --neon-b:#00e5c7;
+    --neon-c:#ff5cb3;
+    --gold:#ffcf5c;
+    --text:#eef0ff;
+    --text-dim:#9aa0c0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%; margin:0;}
+  body{
+    background:
+      radial-gradient(1100px 700px at 15% -10%, #2a1f5e55, transparent 60%),
+      radial-gradient(900px 600px at 110% 10%, #00443f55, transparent 55%),
+      radial-gradient(700px 500px at 50% 120%, #4d0f3a55, transparent 55%),
+      linear-gradient(180deg, var(--bg-0), var(--bg-1));
+    color:var(--text);
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x:hidden;
+  }
+
+  .fade-in { animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .slide-in { animation: slideIn 0.4s ease; }
+  @keyframes slideIn { from{transform:translateX(-100%);} to{transform:translateX(0);} }
+
+  .bounce-in { animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+  @keyframes bounceIn { 
+    0%{ opacity:0; transform:scale(0.3) translateY(40px); }
+    50%{ opacity:1; transform:scale(1.05); }
+    100%{ transform:scale(1); }
+  }
+
+  .float-anim { animation: floatAnim 3s ease-in-out infinite; }
+  @keyframes floatAnim { 
+    0%, 100%{ transform:translateY(0px); }
+    50%{ transform:translateY(-20px); }
+  }
+
+  .glow-pulse { animation: glowPulse 2s ease-in-out infinite; }
+  @keyframes glowPulse {
+    0%, 100%{ filter:drop-shadow(0 0 20px #7c5cff88); }
+    50%{ filter:drop-shadow(0 0 40px #7c5cffcc); }
+  }
+
+  .slide-up { animation: slideUp 0.6s ease forwards; }
+  @keyframes slideUp {
+    from{ opacity:0; transform:translateY(60px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .hero-shine { animation: heroShine 3s ease-in-out infinite; }
+  @keyframes heroShine {
+    0%{ background-position:200% center; }
+    50%{ background-position:-200% center; }
+    100%{ background-position:200% center; }
+  }
+
+  /* ===== HERO BANNER ===== */
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 420px;
+    background: linear-gradient(135deg, #1a0f3f 0%, #2d1b4e 25%, #1a0f3f 50%, #0f1a3f 75%, #1a0f3f 100%);
+    background-size: 200% 200%;
+    overflow: hidden;
+    border-radius: 24px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 80px -20px #7c5cff88, inset 0 1px 0 #ffffff10;
+  }
+
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, #7c5cff15 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, #00e5c715 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, #ff5cb315 0%, transparent 50%);
+    animation: heroShine 4s ease-in-out infinite;
+  }
+
+  .hero-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(45deg, transparent 30%, #ffffff08 50%, transparent 70%),
+      linear-gradient(-45deg, transparent 30%, #ffffff08 50%, transparent 70%);
+    animation: heroShine 6s ease-in-out infinite reverse;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 30px;
+    color: var(--text);
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .hero-badge {
+    background: linear-gradient(135deg, #7c5cff, #ff5cb3);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    animation: bounce-in 0.6s ease 0.2s backwards;
+    color: #0b0d17;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-stats-mini {
+    display: flex;
+    gap: 12px;
+    animation: bounce-in 0.6s ease 0.3s backwards;
+  }
+
+  .hero-stat-mini {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .hero-stat-mini .val {
+    font-weight: 800;
+    font-size: 14px;
+    background: linear-gradient(90deg, #7c5cff, #ff5cb3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-stat-mini .label {
+    color: var(--text-dim);
+    font-size: 9px;
+    margin-top: 2px;
+  }
+
+  .hero-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-title {
+    font-size: 42px;
+    font-weight: 900;
+    text-align: center;
+    background: linear-gradient(135deg, #7c5cff, #00e5c7, #ff5cb3, #ffcf5c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: slide-up 0.8s ease 0.1s backwards;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    color: var(--text-dim);
+    text-align: center;
+    animation: slide-up 0.8s ease 0.2s backwards;
+    max-width: 280px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: slide-up 0.8s ease 0.3s backwards;
+  }
+
+  .hero-btn {
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-btn.primary {
+    background: linear-gradient(135deg, #7c5cff, #ff5cb3);
+    color: #0b0d17;
+    box-shadow: 0 15px 40px -10px #7c5cff88;
+  }
+
+  .hero-btn.primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px -8px #7c5cffcc;
+  }
+
+  .hero-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--text);
+  }
+
+  .hero-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hero-feature {
+    text-align: center;
+    flex: 1;
+    animation: slide-up 0.8s ease backwards;
+  }
+
+  .hero-feature:nth-child(1) { animation-delay: 0.4s; }
+  .hero-feature:nth-child(2) { animation-delay: 0.5s; }
+  .hero-feature:nth-child(3) { animation-delay: 0.6s; }
+
+  .hero-feature-icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-feature-text {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.3;
+  }
+
+  /* Floating elements */
+  .hero-float {
+    position: absolute;
+    border-radius: 12px;
+    opacity: 0.15;
+  }
+
+  .hero-float-1 {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #7c5cff, #ff5cb3);
+    top: 10%;
+    right: 5%;
+    animation: float-anim 4s ease-in-out infinite;
+  }
+
+  .hero-float-2 {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #00e5c7, #5c9dff);
+    bottom: 15%;
+    left: 5%;
+    animation: float-anim 5s ease-in-out infinite;
+  }
+
+  .hero-float-3 {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #ffcf5c, #ff5cb3);
+    top: 50%;
+    right: 2%;
+    animation: float-anim 6s ease-in-out infinite reverse;
+  }
+
+  /* ===== Header / Icon ===== */
+  .topbar{
+    width:100%; max-width:420px;
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .icon{
+    width:44px; height:44px; border-radius:13px;
+    background: conic-gradient(from 220deg, var(--neon-a), var(--neon-c), var(--gold), var(--neon-b), var(--neon-a));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 0 1px #ffffff22 inset, 0 8px 24px -6px #7c5cff88;
+    position:relative;
+  }
+  .icon::after{
+    content:"";
+    position:absolute; inset:3px;
+    border-radius:10px;
+    background:#0b0d17;
+  }
+  .icon svg{ position:relative; z-index:1; width:24px; height:24px; }
+  .brand-text .name{ font-weight:800; font-size:17px; letter-spacing:.3px; }
+  .brand-text .tag{ font-size:10.5px; color:var(--text-dim); letter-spacing:1.5px; text-transform:uppercase; }
+
+  .coin-chip{
+    display:flex; align-items:center; gap:6px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:8px 14px;
+    border-radius:999px;
+    backdrop-filter:blur(14px);
+    font-weight:700; font-size:14px;
+    box-shadow:0 4px 18px -6px #000a;
+  }
+  .coin-chip .dot{
+    width:16px; height:16px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff6d0, var(--gold) 55%, #b8860b);
+    box-shadow:0 0 8px #ffcf5caa;
+  }
+
+  /* ===== Score panel ===== */
+  .stats{
+    width:100%; max-width:420px;
+    display:grid; grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .stat{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:10px 8px;
+    text-align:center;
+    backdrop-filter:blur(14px);
+  }
+  .stat .v{ font-size:20px; font-weight:800; }
+  .stat .l{ font-size:9.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1.2px; margin-top:2px;}
+  .stat.hi .v{ background:linear-gradient(90deg,var(--neon-b),var(--neon-a)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .stat.combo .v{ color:var(--neon-c); }
+
+  /* ===== Board ===== */
+  .board-wrap{
+    position:relative;
+    padding:14px;
+    border-radius:26px;
+    background:linear-gradient(160deg,#ffffff10,#00000030);
+    border:1px solid var(--border);
+    box-shadow:0 20px 50px -20px #000c, inset 0 1px 0 #ffffff10;
+    backdrop-filter:blur(10px);
+  }
+  #board{
+    display:grid;
+    grid-template-columns:repeat(8, 1fr);
+    grid-template-rows:repeat(8, 1fr);
+    gap:4px;
+    width:min(88vw, 360px);
+    height:min(88vw, 360px);
+  }
+  .cell{
+    border-radius:6px;
+    background:#ffffff08;
+    border:1px solid #ffffff10;
+    transition:transform .12s;
+  }
+  .cell.filled{
+    border:none;
+    box-shadow:0 0 10px -2px currentColor, inset 0 0 0 1px #ffffff40;
+  }
+  .cell.ghost{
+    background:#ffffff22;
+    border:1px dashed #ffffff55;
+  }
+  .cell.ghost-bad{
+    background:#ff3b5c33;
+    border:1px dashed #ff3b5c88;
+  }
+  .cell.clearing{
+    animation:pop .32s ease forwards;
+  }
+  @keyframes pop{
+    0%{ transform:scale(1); filter:brightness(1);}
+    40%{ transform:scale(1.15); filter:brightness(2);}
+    100%{ transform:scale(0); filter:brightness(2.4); opacity:0;}
+  }
+
+  /* ===== Tray ===== */
+  .tray{
+    width:100%; max-width:420px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:20px;
+  }
+  .piece-slot{
+    flex:1;
+    min-height:92px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:18px;
+    display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(14px);
+    position:relative;
+    touch-action:none;
+  }
+  .piece-slot.empty{ opacity:.25; }
+  .piece-grid{
+    display:grid;
+    gap:3px;
+  }
+  .piece-cell{
+    width:20px; height:20px;
+    border-radius:5px;
+    box-shadow:0 0 8px -1px currentColor, inset 0 0 0 1px #ffffff40;
+  }
+  .piece-cell.empty-cell{ background:transparent; box-shadow:none; }
+  .piece-slot.dragging{ opacity:.15; }
+
+  /* ===== Buttons ===== */
+  .actions{
+    width:100%; max-width:420px;
+    display:flex; gap:10px;
+    margin-top:18px;
+  }
+  .btn{
+    flex:1;
+    padding:13px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    font-weight:700;
+    font-size:13.5px;
+    backdrop-filter:blur(14px);
+    cursor:pointer;
+    transition:all 0.3s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+  }
+  .btn:hover { transform:translateY(-2px); }
+  .btn.primary{
+    background:linear-gradient(120deg, var(--neon-a), var(--neon-c));
+    border:none;
+    color:#0b0d17;
+    box-shadow:0 10px 24px -8px #7c5cff77;
+  }
+  .btn.primary:hover { box-shadow:0 12px 28px -6px #7c5cff99; }
+
+  /* Dragged floating piece */
+  #floatPiece{
+    position:fixed;
+    pointer-events:none;
+    z-index:999;
+    display:grid;
+    gap:4px;
+    opacity:.95;
+    filter:drop-shadow(0 10px 18px #000a);
+  }
+  .float-cell{
+    border-radius:6px;
+    box-shadow:0 0 10px -2px currentColor, inset 0 0 0 1px #ffffff40;
+  }
+  .float-cell.empty-cell{ background:transparent; box-shadow:none; }
+
+  /* Game over overlay */
+  .overlay{
+    position:fixed; inset:0;
+    background:#04050ac0;
+    backdrop-filter:blur(6px);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index:1000;
+    padding:20px;
+  }
+  .overlay.show{ display:flex; }
+  .modal{
+    width:100%; max-width:340px;
+    background:linear-gradient(160deg,#161a2c,#0c0e1a);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:26px 22px;
+    text-align:center;
+    box-shadow:0 30px 60px -20px #000d;
+  }
+  .modal h2{
+    margin:0 0 4px;
+    font-size:22px;
+    background:linear-gradient(90deg,var(--neon-a),var(--neon-c));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .modal p{ color:var(--text-dim); font-size:13px; margin:2px 0 18px; }
+  .modal .score-big{ font-size:36px; font-weight:800; margin:6px 0 2px; }
+  .modal .earn{ color:var(--gold); font-weight:700; font-size:14px; margin-bottom:18px;}
+
+  .reward-toast{
+    position:fixed;
+    top:16px; left:50%; transform:translateX(-50%) translateY(-60px);
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:10px 18px;
+    border-radius:999px;
+    font-weight:700; font-size:13px;
+    color:var(--gold);
+    backdrop-filter:blur(14px);
+    transition:transform .35s ease;
+    z-index:1100;
+  }
+  .reward-toast.show{ transform:translateX(-50%) translateY(0); }
+
+  /* ===== Navigation ===== */
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, transparent, #0c0e1a);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding-bottom: 10px;
+    z-index: 500;
+  }
+  .nav-btn {
+    padding: 12px 24px;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-btn.active {
+    color: var(--neon-a);
+  }
+  .nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--neon-a), var(--neon-c));
+  }
+
+  /* ===== Page Containers ===== */
+  .page {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 18px 12px 80px;
+    align-items: center;
+    flex-direction: column;
+  }
+  .page.active { display: flex; }
+
+  /* ===== Shop Page ===== */
+  .shop-grid {
+    width: 100%;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .shop-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .shop-item:hover {
+    border-color: var(--neon-a);
+    transform: translateY(-4px);
+  }
+  .shop-item .icon-box {
+    font-size: 32px;
+    margin-bottom: 8px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .shop-item .name {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .shop-item .price {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  /* ===== Leaderboard ===== */
+  .leaderboard-list {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 20px;
+  }
+  .leaderboard-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    backdrop-filter: blur(14px);
+  }
+  .leaderboard-rank {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--neon-a);
+    width: 32px;
+  }
+  .leaderboard-name {
+    flex: 1;
+    margin-left: 12px;
+  }
+  .leaderboard-score {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ===== Missions ===== */
+  .mission-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    backdrop-filter: blur(14px);
+  }
+  .mission-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .mission-title {
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .mission-reward {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .mission-progress {
+    height: 6px;
+    background: #ffffff08;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .mission-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-a), var(--neon-c));
+    transition: width 0.3s ease;
+  }
+
+  /* ===== Settings ===== */
+  .settings-group {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 20px;
+  }
+  .settings-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    backdrop-filter: blur(14px);
+  }
+  .toggle-switch {
+    width: 44px;
+    height: 24px;
+    background: #ffffff22;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .toggle-switch.on {
+    background: var(--neon-a);
+  }
+  .toggle-knob {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 10px;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left 0.3s ease;
+  }
+  .toggle-switch.on .toggle-knob {
+    left: 22px;
+  }
+
+  /* ===== Profile ===== */
+  .profile-header {
+    width: 100%;
+    max-width: 420px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    backdrop-filter: blur(14px);
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon-a), var(--neon-c));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 12px;
+    box-shadow: 0 0 20px rgba(124, 92, 255, 0.4);
+  }
+
+  .profile-name {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .profile-level {
+    color: var(--text-dim);
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .profile-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .profile-stat {
+    text-align: center;
+  }
+
+  .profile-stat-val {
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--neon-a), var(--neon-c));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .profile-stat-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ===== Daily Rewards ===== */
+  .daily-reward-grid {
+    width: 100%;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .daily-reward-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .daily-reward-item:hover {
+    border-color: var(--neon-a);
+    transform: translateY(-2px);
+  }
+
+  .daily-reward-item.claimed {
+    background: linear-gradient(135deg, #7c5cff22, #ff5cb322);
+    border-color: var(--neon-a);
+  }
+
+  .daily-reward-day {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .daily-reward-icon {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .daily-reward-coins {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* ===== Wallet ===== */
+  .wallet-cards {
+    width: 100%;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .wallet-card {
+    background: linear-gradient(135deg, var(--panel), rgba(124, 92, 255, 0.1));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    backdrop-filter: blur(14px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wallet-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.2), transparent);
+    border-radius: 50%;
+  }
+
+  .wallet-card-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .wallet-card-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .wallet-card-value {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--neon-a), var(--neon-c));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ===== Friends ===== */
+  .friends-list {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 20px;
+  }
+
+  .friend-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    backdrop-filter: blur(14px);
+  }
+
+  .friend-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .friend-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon-a), var(--neon-c));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .friend-details {
+    flex: 1;
+  }
+
+  .friend-name {
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .friend-score {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .friend-action {
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .friend-action:hover {
+    border-color: var(--neon-a);
+    color: var(--neon-a);
+  }
+
+  /* ===== Match History ===== */
+  .match-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    backdrop-filter: blur(14px);
+  }
+
+  .match-info {
+    flex: 1;
+  }
+
+  .match-score {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .match-details {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .match-date {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ===== Events ===== */
+  .event-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    backdrop-filter: blur(14px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-a), var(--neon-c));
+  }
+
+  .event-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .event-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .event-timer {
+    font-size: 10px;
+    color: var(--neon-b);
+    font-weight: 700;
+  }
+
+  /* ===== Help Center ===== */
+  .faq-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    backdrop-filter: blur(14px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .faq-item:hover {
+    border-color: var(--neon-a);
+  }
+
+  .faq-question {
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-answer {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    display: none;
+  }
+
+  .faq-item.open .faq-answer {
+    display: block;
+  }
+
+  /* ===== About ===== */
+  .about-section {
+    width: 100%;
+    max-width: 420px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 12px;
+    backdrop-filter: blur(14px);
+  }
+
+  .about-section-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .about-section-content {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .icon-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div id="gameContainer" class="flex flex-col items-center w-full min-h-screen bg-cover">
+
+  <!-- HOME PAGE -->
+  <div id="homePage" class="page active fade-in">
+    <div class="topbar">
+      <div class="brand">
+        <div class="icon">
+          <i class="fas fa-cube" style="color: var(--gold);"></i>
+        </div>
+        <div class="brand-text">
+          <div class="name">Vault Blocks</div>
+          <div class="tag">Pro Edition</div>
+        </div>
+      </div>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount">0</span></div>
+    </div>
+
+    <div class="hero-banner" style="max-width: 420px; width: 100%;">
+      <div class="hero-float hero-float-1"></div>
+      <div class="hero-float hero-float-2"></div>
+      <div class="hero-float hero-float-3"></div>
+
+      <div class="hero-content">
+        <div class="hero-top">
+          <div class="hero-badge">
+            <i class="fas fa-gamepad"></i>
+            New Game
+          </div>
+          <div class="hero-stats-mini">
+            <div class="hero-stat-mini">
+              <div class="val" id="heroBest">0</div>
+              <div class="label">Best</div>
+            </div>
+            <div class="hero-stat-mini">
+              <div class="val" id="heroCoins">0</div>
+              <div class="label">Coins</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <h1 class="hero-title">Vault Blocks</h1>
+          <p class="hero-subtitle">Master the puzzle. Unlock the vault. Claim your rewards!</p>
+          <div class="hero-cta-group">
+            <button class="hero-btn primary" onclick="navigateTo('game')">
+              <i class="fas fa-play"></i>
+              Play Now
+            </button>
+            <button class="hero-btn secondary" onclick="navigateTo('leaderboard')">
+              <i class="fas fa-trophy"></i>
+              Rankings
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <i class="fas fa-puzzle-piece"></i>
+            </div>
+            <div class="hero-feature-text">Infinite Puzzles</div>
+          </div>
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="hero-feature-text">Smooth Gameplay</div>
+          </div>
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <i class="fas fa-coins"></i>
+            </div>
+            <div class="hero-feature-text">Earn Coins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0;">
+      <button class="btn primary" onclick="navigateTo('shop')" style="padding: 16px; font-size: 14px;">
+        <i class="fas fa-shopping-bag"></i>
+        Shop
+      </button>
+      <button class="btn primary" onclick="navigateTo('missions')" style="padding: 16px; font-size: 14px;">
+        <i class="fas fa-list-check"></i>
+        Missions
+      </button>
+    </div>
+
+    <div style="width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+      <button class="btn" onclick="navigateTo('achievements')" style="padding: 14px; font-size: 12px;">
+        <i class="fas fa-star"></i>
+        Achievements
+      </button>
+      <button class="btn" onclick="navigateTo('dailyrewards')" style="padding: 14px; font-size: 12px;">
+        <i class="fas fa-gift"></i>
+        Rewards
+      </button>
+      <button class="btn" onclick="navigateTo('events')" style="padding: 14px; font-size: 12px;">
+        <i class="fas fa-fire"></i>
+        Events
+      </button>
+    </div>
+
+    <div style="width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px;">
+      <button class="btn" onclick="navigateTo('profile')" style="padding: 14px;">
+        <i class="fas fa-user"></i>
+        Profile
+      </button>
+      <button class="btn" onclick="navigateTo('settings')" style="padding: 14px;">
+        <i class="fas fa-gear"></i>
+        Settings
+      </button>
+    </div>
+  </div>
+
+  <!-- GAME PAGE -->
+  <div id="gamePage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('home')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount1">0</span></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v" id="scoreVal">0</div><div class="l">Score</div></div>
+      <div class="stat hi"><div class="v" id="bestVal">0</div><div class="l">Best</div></div>
+      <div class="stat combo"><div class="v" id="comboVal">x0</div><div class="l">Combo</div></div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board"></div>
+    </div>
+
+    <div class="tray" id="tray"></div>
+
+    <div class="actions">
+      <button class="btn" id="restartBtn">
+        <i class="fas fa-rotate-right"></i>
+        Restart
+      </button>
+      <button class="btn primary" id="claimBtn">
+        <i class="fas fa-bolt"></i>
+        Claim Coins
+      </button>
+    </div>
+  </div>
+
+  <!-- SHOP PAGE -->
+  <div id="shopPage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('home')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount2">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-shopping-bag"></i>
+      Shop
+    </h2>
+    <p style="color: var(--text-dim); font-size: 12px; margin: 4px 0 0; width: 100%; max-width: 420px;">Upgrade your gameplay</p>
+
+    <div class="shop-grid" id="shopGrid"></div>
+  </div>
+
+  <!-- MISSIONS PAGE -->
+  <div id="missionsPage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('home')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount3">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-list-check"></i>
+      Daily Missions
+    </h2>
+    <p style="color: var(--text-dim); font-size: 12px; margin: 4px 0 0; width: 100%; max-width: 420px;">Complete tasks to earn rewards</p>
+
+    <div style="width: 100%; max-width: 420px; margin-top: 20px;" id="missionsList"></div>
+  </div>
+
+  <!-- LEADERBOARD PAGE -->
+  <div id="leaderboardPage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('home')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount4">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-trophy"></i>
+      Leaderboard
+    </h2>
+    <p style="color: var(--text-dim); font-size: 12px; margin: 4px 0 0; width: 100%; max-width: 420px;">Top players this week</p>
+
+    <div class="leaderboard-list" id="leaderboardList"></div>
+  </div>
+
+  <!-- ACHIEVEMENTS PAGE -->
+  <div id="achievementsPage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('home')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount5">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-star"></i>
+      Achievements
+    </h2>
+    <p style="color: var(--text-dim); font-size: 12px; margin: 4px 0 0; width: 100%; max-width: 420px;">Unlock special badges</p>
+
+    <div class="shop-grid" id="achievementsList"></div>
+  </div>
+
+  <!-- PROFILE PAGE -->
+  <div id="profilePage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('home')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount6">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-user"></i>
+      Profile
+    </h2>
+
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <i class="fas fa-user"></i>
+      </div>
+      <div class="profile-name" id="profileName">Player</div>
+      <div class="profile-level" id="profileLevel">Level 1</div>
+
+      <div class="profile-stats">
+        <div class="profile-stat">
+          <div class="profile-stat-val" id="profileXP">0</div>
+          <div class="profile-stat-label">XP</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-val" id="profileCoins">0</div>
+          <div class="profile-stat-label">Coins</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-val" id="profileGames">0</div>
+          <div class="profile-stat-label">Games</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-val" id="profileBest">0</div>
+          <div class="profile-stat-label">Best</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="width: 100%; max-width: 420px; margin-top: 20px;">
+      <button class="btn primary" style="width: 100%; padding: 14px; justify-content: center;">
+        <i class="fas fa-edit"></i>
+        Edit Profile
+      </button>
+    </div>
+
+    <h3 style="font-size: 16px; font-weight: 800; margin: 24px 0 12px; width: 100%; max-width: 420px;">
+      <i class="fas fa-history"></i>
+      Match History
+    </h3>
+    <div style="width: 100%; max-width: 420px;" id="matchHistoryList"></div>
+  </div>
+
+  <!-- DAILY REWARDS PAGE -->
+  <div id="dailyrewardsPage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('home')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount7">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-gift"></i>
+      Daily Rewards
+    </h2>
+    <p style="color: var(--text-dim); font-size: 12px; margin: 4px 0 0; width: 100%; max-width: 420px;">Login streak rewards</p>
+
+    <div class="daily-reward-grid" id="dailyRewardGrid"></div>
+
+    <h3 style="font-size: 16px; font-weight: 800; margin: 24px 0 12px; width: 100%; max-width: 420px;">
+      <i class="fas fa-star"></i>
+      Lucky Wheel
+    </h3>
+    <div style="width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center; backdrop-filter: blur(14px);">
+      <div style="font-size: 48px; margin-bottom: 12px;">🎡</div>
+      <button class="btn primary" style="width: 100%; padding: 14px; justify-content: center;">
+        <i class="fas fa-redo"></i>
+        Spin Wheel
+      </button>
+    </div>
+  </div>
+
+  <!-- EVENTS PAGE -->
+  <div id="eventsPage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('home')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount8">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-fire"></i>
+      Events
+    </h2>
+    <p style="color: var(--text-dim); font-size: 12px; margin: 4px 0 0; width: 100%; max-width: 420px;">Limited-time challenges</p>
+
+    <div style="width: 100%; max-width: 420px; margin-top: 20px;" id="eventsList"></div>
+  </div>
+
+  <!-- SETTINGS PAGE -->
+  <div id="settingsPage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('home')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount9">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-gear"></i>
+      Settings
+    </h2>
+
+    <div class="settings-group">
+      <div class="settings-item">
+        <span>
+          <i class="fas fa-volume-high"></i>
+          Sound
+        </span>
+        <div class="toggle-switch on" onclick="toggleSetting(this, 'sound')">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      <div class="settings-item">
+        <span>
+          <i class="fas fa-music"></i>
+          Music
+        </span>
+        <div class="toggle-switch on" onclick="toggleSetting(this, 'music')">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      <div class="settings-item">
+        <span>
+          <i class="fas fa-bell"></i>
+          Notifications
+        </span>
+        <div class="toggle-switch on" onclick="toggleSetting(this, 'notifications')">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      <div class="settings-item">
+        <span>
+          <i class="fas fa-mobile"></i>
+          Vibration
+        </span>
+        <div class="toggle-switch on" onclick="toggleSetting(this, 'vibration')">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 14px; font-weight: 800; margin: 24px 0 12px; width: 100%; max-width: 420px;">
+      <i class="fas fa-info"></i>
+      About
+    </h3>
+
+    <div style="width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <button class="btn" onclick="navigateTo('help')" style="padding: 12px; font-size: 12px;">
+        <i class="fas fa-question"></i>
+        Help
+      </button>
+      <button class="btn" onclick="navigateTo('about')" style="padding: 12px; font-size: 12px;">
+        <i class="fas fa-circle-info"></i>
+        About
+      </button>
+    </div>
+
+    <div style="width: 100%; max-width: 420px; margin-top: 20px;">
+      <button class="btn" onclick="clearAllData()" style="width: 100%; padding: 14px; background: #ff3b5c33; border-color: #ff3b5c88; color: #ff5cb3;">
+        <i class="fas fa-trash"></i>
+        Clear All Data
+      </button>
+    </div>
+  </div>
+
+  <!-- HELP PAGE -->
+  <div id="helpPage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('settings')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount10">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-question"></i>
+      Help Center
+    </h2>
+    <p style="color: var(--text-dim); font-size: 12px; margin: 4px 0 0; width: 100%; max-width: 420px;">FAQ & Support</p>
+
+    <div style="width: 100%; max-width: 420px; margin-top: 20px;" id="faqList"></div>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div id="aboutPage" class="page">
+    <div class="topbar">
+      <button class="btn" onclick="navigateTo('settings')" style="padding: 8px 16px; font-size: 12px; flex: 0;">
+        <i class="fas fa-arrow-left"></i>
+        Back
+      </button>
+      <div class="coin-chip"><div class="dot"></div><span id="coinCount11">0</span></div>
+    </div>
+
+    <h2 style="font-size: 24px; font-weight: 800; margin: 20px 0 0; width: 100%; max-width: 420px;">
+      <i class="fas fa-circle-info"></i>
+      About Game
+    </h2>
+
+    <div style="width: 100%; max-width: 420px; margin-top: 20px;">
+      <div class="about-section">
+        <div class="about-section-title">Version</div>
+        <div class="about-section-content">Vault Blocks v2.0.0</div>
+      </div>
+
+      <div class="about-section">
+        <div class="about-section-title">Description</div>
+        <div class="about-section-content">A professional puzzle game combining strategy and skill. Place blocks, clear lines, and climb the leaderboard!</div>
+      </div>
+
+      <div class="about-section">
+        <div class="about-section-title">Developers</div>
+        <div class="about-section-content">Made with ❤️ by VibeCoding Team</div>
+      </div>
+
+      <div class="about-section">
+        <div class="about-section-title">Follow Us</div>
+        <div style="display: flex; gap: 12px; margin-top: 8px;">
+          <button class="btn" style="flex: 1; padding: 10px; font-size: 12px;">
+            <i class="fab fa-twitter"></i>
+          </button>
+          <button class="btn" style="flex: 1; padding: 10px; font-size: 12px;">
+            <i class="fab fa-facebook"></i>
+          </button>
+          <button class="btn" style="flex: 1; padding: 10px; font-size: 12px;">
+            <i class="fab fa-instagram"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation Bar -->
+<div class="nav-bar">
+  <button class="nav-btn active" onclick="navigateTo('home')">
+    <i class="fas fa-house"></i>
+    Home
+  </button>
+  <button class="nav-btn" onclick="navigateTo('game')">
+    <i class="fas fa-gamepad"></i>
+    Play
+  </button>
+  <button class="nav-btn" onclick="navigateTo('leaderboard')">
+    <i class="fas fa-trophy"></i>
+    Rank
+  </button>
+  <button class="nav-btn" onclick="navigateTo('profile')">
+    <i class="fas fa-user"></i>
+    Profile
+  </button>
+  <button class="nav-btn" onclick="navigateTo('shop')">
+    <i class="fas fa-bag"></i>
+    Shop
+  </button>
+</div>
+
+<!-- Game Over Overlay -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>
+      <i class="fas fa-lock"></i>
+      Vault Sealed
+    </h2>
+    <p>No more moves left</p>
+    <div class="score-big" id="finalScore">0</div>
+    <div class="earn" id="finalEarn">+0 coins earned</div>
+    <button class="btn primary" style="width:100%; justify-content: center;" id="playAgainBtn">
+      <i class="fas fa-play"></i>
+      Play Again
+    </button>
+  </div>
+</div>
+
+<div class="reward-toast" id="rewardToast">
+  <i class="fas fa-star"></i>
+  +10 coins — line cleared!
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== GAME ENGINE =====
+  const SIZE = 8;
+  const COLORS = ['#7c5cff','#00e5c7','#ff5cb3','#ffcf5c','#5c9dff'];
+
+  const SHAPES = [
+    [[1]],
+    [[1,1]],
+    [[1],[1]],
+    [[1,1,1]],
+    [[1],[1],[1]],
+    [[1,1],[1,1]],
+    [[1,1,1,1]],
+    [[1],[1],[1],[1]],
+    [[1,1,0],[0,1,1]],
+    [[0,1,1],[1,1,0]],
+    [[1,0],[1,0],[1,1]],
+    [[1,1],[1,0],[1,0]],
+    [[0,1],[0,1],[1,1]],
+    [[1,1],[0,1],[0,1]],
+    [[1,1,1],[0,1,0]],
+    [[1,1,1],[1,0,0]],
+    [[1,1,1],[0,0,1]],
+    [[1,1,1],[1,1,1]],
+  ];
+
+  // ===== STATE =====
+  let grid = Array.from({length:SIZE}, () => Array(SIZE).fill(null));
+  let score = 0;
+  let best = parseInt(localStorage.getItem('vb_best')||'0',10);
+  let combo = 0;
+  let coins = parseInt(localStorage.getItem('coins')||'0',10);
+  let pendingCoins = 0;
+  let pieces = [null,null,null];
+  let currentPage = 'home';
+  let gamesPlayed = parseInt(localStorage.getItem('gamesPlayed')||'0',10);
+
+  // ===== SHOP ITEMS =====
+  const shopItems = [
+    { id: 'skin_purple', name: 'Purple Glow', icon: 'fa-palette', price: 100, owned: false },
+    { id: 'skin_cyan', name: 'Cyan Dream', icon: 'fa-droplet', price: 150, owned: false },
+    { id: 'boost_x2', name: '2x Score', icon: 'fa-bolt', price: 200, owned: false },
+    { id: 'boost_undo', name: 'Undo Move', icon: 'fa-arrow-rotate-left', price: 300, owned: false },
+  ];
+
+  // ===== MISSIONS =====
+  const missions = [
+    { id: 1, title: 'Score 500 points', reward: 50, progress: 0, target: 500 },
+    { id: 2, title: 'Clear 3 lines', reward: 75, progress: 0, target: 3 },
+    { id: 3, title: 'Get 5x combo', reward: 100, progress: 0, target: 5 },
+    { id: 4, title: 'Play 5 games', reward: 60, progress: 0, target: 5 },
+  ];
+
+  // ===== ACHIEVEMENTS =====
+  const achievements = [
+    { id: 1, title: 'First Block', icon: 'fa-cube', desc: 'Place your first piece', unlocked: false },
+    { id: 2, title: 'Line Master', icon: 'fa-ruler', desc: 'Clear 10 lines', unlocked: false },
+    { id: 3, title: 'Combo King', icon: 'fa-crown', desc: 'Reach 10x combo', unlocked: false },
+    { id: 4, title: 'Rich Player', icon: 'fa-money-bill', desc: 'Earn 1000 coins', unlocked: false },
+  ];
+
+  // ===== LEADERBOARD =====
+  const leaderboard = [
+    { rank: 1, name: 'You', score: 0 },
+    { rank: 2, name: 'Player_92', score: 2850 },
+    { rank: 3, name: 'ProGamer', score: 2640 },
+    { rank: 4, name: 'BlockMaster', score: 2420 },
+    { rank: 5, name: 'PuzzleKing', score: 2100 },
+  ];
+
+  // ===== EVENTS =====
+  const events = [
+    { id: 1, title: 'Double Coins', desc: 'Earn 2x coins this weekend', timer: '2d 14h' },
+    { id: 2, title: 'Speed Challenge', desc: 'Complete 5 games in 10 minutes', timer: '1d 5h' },
+    { id: 3, title: 'Mega Combo', desc: 'Reach 20x combo for bonus rewards', timer: '3d 2h' },
+  ];
+
+  // ===== FAQ =====
+  const faqs = [
+    { q: 'How do I earn coins?', a: 'Complete games and clear lines to earn coins. You can also complete missions and claim daily rewards.' },
+    { q: 'What are missions?', a: 'Missions are daily tasks that give you bonus coins when completed. Check back daily for new missions!' },
+    { q: 'How do I increase my combo?', a: 'Clear multiple lines in succession to build your combo multiplier. Higher combos give more coins!' },
+    { q: 'Can I undo my moves?', a: 'You can purchase the Undo Move boost from the shop to undo your last placement.' },
+  ];
+
+  // ===== DOM ELEMENTS =====
+  const boardEl = document.getElementById('board');
+  const trayEl = document.getElementById('tray');
+  const scoreEl = document.getElementById('scoreVal');
+  const bestEl = document.getElementById('bestVal');
+  const comboEl = document.getElementById('comboVal');
+  const coinEls = document.querySelectorAll('[id^="coinCount"]');
+  const overlay = document.getElementById('overlay');
+  const finalScoreEl = document.getElementById('finalScore');
+  const finalEarnEl = document.getElementById('finalEarn');
+  const toast = document.getElementById('rewardToast');
+  const floatPiece = (()=>{ const d=document.createElement('div'); d.id='floatPiece'; document.body.appendChild(d); return d; })();
+
+  // ===== INITIALIZATION =====
+  function init(){
+    bestEl.textContent = best;
+    document.getElementById('heroBest').textContent = best;
+    document.getElementById('heroCoins').textContent = coins;
+    updateCoinDisplay();
+    buildBoard();
+    renderGrid();
+    refillTray();
+    updateStats();
+    renderShop();
+    renderMissions();
+    renderLeaderboard();
+    renderAchievements();
+    renderDailyRewards();
+    renderEvents();
+    renderFAQ();
+    renderProfile();
+    renderMatchHistory();
+  }
+
+  function updateCoinDisplay(){
+    coinEls.forEach(el => el.textContent = coins);
+    document.getElementById('heroCoins').textContent = coins;
+  }
+
+  // ===== NAVIGATION =====
+  window.navigateTo = function(page){
+    const pages = document.querySelectorAll('.page');
+    const navBtns = document.querySelectorAll('.nav-btn');
+    
+    pages.forEach(p => p.classList.remove('active'));
+    navBtns.forEach(b => b.classList.remove('active'));
+    
+    const targetPage = document.getElementById(page + 'Page');
+    if(targetPage) targetPage.classList.add('active');
+    
+    const btnMap = {
+      'home': 0,
+      'game': 1,
+      'leaderboard': 2,
+      'profile': 3,
+      'shop': 4
+    };
+    
+    if(btnMap[page] !== undefined) {
+      navBtns[btnMap[page]].classList.add('active');
+    }
+    
+    currentPage = page;
+  };
+
+  // ===== BOARD FUNCTIONS =====
+  function buildBoard(){
+    boardEl.innerHTML = '';
+    for(let r=0;r<SIZE;r++){
+      for(let c=0;c<SIZE;c++){
+        const cell = document.createElement('div');
+        cell.className='cell';
+        cell.dataset.r=r; cell.dataset.c=c;
+        boardEl.appendChild(cell);
+      }
+    }
+  }
+
+  function cellEl(r,c){ return boardEl.children[r*SIZE+c]; }
+
+  function renderGrid(){
+    for(let r=0;r<SIZE;r++){
+      for(let c=0;c<SIZE;c++){
+        const el = cellEl(r,c);
+        const val = grid[r][c];
+        el.className = 'cell' + (val ? ' filled' : '');
+        el.style.color = val || '';
+        el.style.background = val ? val : '';
+      }
+    }
+  }
+
+  function randomPiece(){
+    const shape = SHAPES[Math.floor(Math.random()*SHAPES.length)];
+    const color = COLORS[Math.floor(Math.random()*COLORS.length)];
+    return {shape, color};
+  }
+
+  function refillTray(){
+    for(let i=0;i<3;i++){
+      if(!pieces[i]) pieces[i] = randomPiece();
+    }
+    renderTray();
+    checkGameOver();
+  }
+
+  function renderTray(){
+    trayEl.innerHTML='';
+    pieces.forEach((p, idx)=>{
+      const slot = document.createElement('div');
+      slot.className = 'piece-slot' + (p? '' : ' empty');
+      slot.dataset.idx = idx;
+      if(p){
+        const pg = document.createElement('div');
+        pg.className='piece-grid';
+        pg.style.gridTemplateColumns = `repeat(${p.shape[0].length}, 20px)`;
+        p.shape.flat().forEach(v=>{
+          const c = document.createElement('div');
+          c.className = 'piece-cell' + (v? '' : ' empty-cell');
+          if(v){ c.style.background=p.color; c.style.color=p.color; }
+          pg.appendChild(c);
+        });
+        slot.appendChild(pg);
+        attachDrag(slot, idx);
+      }
+      trayEl.appendChild(slot);
+    });
+  }
+
+  function canPlace(shape, r0, c0){
+    for(let r=0;r<shape.length;r++){
+      for(let c=0;c<shape[0].length;c++){
+        if(!shape[r][c]) continue;
+        const rr=r0+r, cc=c0+c;
+        if(rr<0||rr>=SIZE||cc<0||cc>=SIZE) return false;
+        if(grid[rr][cc]) return false;
+      }
+    }
+    return true;
+  }
+
+  function anyPlacement(shape){
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) if(canPlace(shape,r,c)) return true;
+    return false;
+  }
+
+  function checkGameOver(){
+    const hasMove = pieces.some(p => p && anyPlacement(p.shape));
+    if(!hasMove){
+      finalScoreEl.textContent = score;
+      finalEarnEl.textContent = `+${pendingCoins} coins earned`;
+      overlay.classList.add('show');
+    }
+  }
+
+  function placePiece(shape, color, r0, c0){
+    for(let r=0;r<shape.length;r++){
+      for(let c=0;c<shape[0].length;c++){
+        if(shape[r][c]) grid[r0+r][c0+c] = color;
+      }
+    }
+    score += shape.flat().filter(Boolean).length * 10;
+    clearLines();
+    renderGrid();
+    updateStats();
+  }
+
+  function clearLines(){
+    const fullRows = [];
+    const fullCols = [];
+    for(let r=0;r<SIZE;r++) if(grid[r].every(v=>v)) fullRows.push(r);
+    for(let c=0;c<SIZE;c++) if(grid.every(row=>row[c])) fullCols.push(c);
+
+    const totalLines = fullRows.length + fullCols.length;
+    if(totalLines===0){ combo=0; return; }
+
+    combo++;
+    const gained = totalLines*80*combo;
+    score += gained;
+    const coinGain = totalLines*5*combo;
+    pendingCoins += coinGain;
+    showToast(`+${coinGain} coins — ${totalLines} line${totalLines>1?'s':''} cleared!`);
+
+    fullRows.forEach(r=>{ for(let c=0;c<SIZE;c++) grid[r][c]=null; });
+    fullCols.forEach(c=>{ for(let r=0;r<SIZE;r++) grid[r][c]=null; });
+  }
+
+  function showToast(msg){
+    toast.innerHTML = `<i class="fas fa-star"></i> ${msg}`;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(()=> toast.classList.remove('show'), 1400);
+  }
+
+  function updateStats(){
+    scoreEl.textContent = score;
+    if(score>best){ best=score; localStorage.setItem('vb_best', best); document.getElementById('heroBest').textContent = best; }
+    bestEl.textContent = best;
+    comboEl.textContent = 'x'+combo;
+  }
+
+  // ===== DRAG & DROP =====
+  let dragCtx = null;
+
+  function attachDrag(slot, idx){
+    slot.addEventListener('pointerdown', (e)=>{
+      const piece = pieces[idx];
+      if(!piece) return;
+      e.preventDefault();
+      dragCtx = { idx, piece, startX:e.clientX, startY:e.clientY };
+      slot.classList.add('dragging');
+      buildFloatPiece(piece);
+      moveFloat(e.clientX, e.clientY);
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+    });
+  }
+
+  function buildFloatPiece(piece){
+    floatPiece.innerHTML='';
+    const cols = piece.shape[0].length;
+    floatPiece.style.gridTemplateColumns = `repeat(${cols}, 34px)`;
+    piece.shape.flat().forEach(v=>{
+      const c = document.createElement('div');
+      c.className='float-cell'+(v?'':' empty-cell');
+      c.style.width='34px'; c.style.height='34px';
+      if(v){ c.style.background=piece.color; c.style.color=piece.color; }
+      floatPiece.appendChild(c);
+    });
+    floatPiece.style.display='grid';
+  }
+
+  function moveFloat(x,y){
+    const w = dragCtx.piece.shape[0].length*34 + (dragCtx.piece.shape[0].length-1)*4;
+    const h = dragCtx.piece.shape.length*34 + (dragCtx.piece.shape.length-1)*4;
+    floatPiece.style.left = (x - w/2) + 'px';
+    floatPiece.style.top = (y - h - 30) + 'px';
+  }
+
+  function boardCellFromPoint(x, y){
+    const rect = boardEl.getBoundingClientRect();
+    const cw = rect.width/SIZE, ch = rect.height/SIZE;
+    const shape = dragCtx.piece.shape;
+    const w = shape[0].length, h = shape.length;
+    const px = x - rect.left - (w*cw)/2;
+    const py = (y - 30 - h*ch) - rect.top;
+    const c0 = Math.round(px/cw);
+    const r0 = Math.round(py/ch);
+    return {r0, c0};
+  }
+
+  function clearGhosts(){
+    [...boardEl.children].forEach(el=>el.classList.remove('ghost','ghost-bad'));
+  }
+
+  function onMove(e){
+    if(!dragCtx) return;
+    moveFloat(e.clientX, e.clientY);
+    clearGhosts();
+    const {r0,c0} = boardCellFromPoint(e.clientX, e.clientY);
+    const ok = canPlace(dragCtx.piece.shape, r0, c0);
+    const shape = dragCtx.piece.shape;
+    for(let r=0;r<shape.length;r++){
+      for(let c=0;c<shape[0].length;c++){
+        if(!shape[r][c]) continue;
+        const rr=r0+r, cc=c0+c;
+        if(rr>=0&&rr<SIZE&&cc>=0&&cc<SIZE){
+          cellEl(rr,cc).classList.add(ok?'ghost':'ghost-bad');
+        }
+      }
+    }
+    dragCtx.lastPos = {r0,c0,ok};
+  }
+
+  function onUp(e){
+    document.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointerup', onUp);
+    clearGhosts();
+    floatPiece.style.display='none';
+    const slots = trayEl.querySelectorAll('.piece-slot');
+    slots.forEach(s=>s.classList.remove('dragging'));
+
+    if(dragCtx && dragCtx.lastPos && dragCtx.lastPos.ok){
+      const {r0,c0} = dragCtx.lastPos;
+      placePiece(dragCtx.piece.shape, dragCtx.piece.color, r0, c0);
+      pieces[dragCtx.idx] = null;
+      renderTray();
+      if(pieces.every(p=>!p)) refillTray();
+      else checkGameOver();
+    }
+    dragCtx = null;
+  }
+
+  // ===== GAME ACTIONS =====
+  function claimCoins(){
+    if(pendingCoins<=0){ showToast('No coins to claim yet'); return; }
+    coins += pendingCoins;
+    localStorage.setItem('coins', coins);
+    updateCoinDisplay();
+    showToast(`Claimed ${pendingCoins} coins!`);
+    pendingCoins = 0;
+  }
+
+  function restart(){
+    grid = Array.from({length:SIZE}, () => Array(SIZE).fill(null));
+    score = 0; combo = 0; pendingCoins = 0;
+    pieces = [null,null,null];
+    gamesPlayed++;
+    localStorage.setItem('gamesPlayed', gamesPlayed);
+    overlay.classList.remove('show');
+    buildBoard();
+    renderGrid();
+    refillTray();
+    updateStats();
+  }
+
+  // ===== SHOP =====
+  function renderShop(){
+    const shopGrid = document.getElementById('shopGrid');
+    shopGrid.innerHTML = '';
+    shopItems.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'shop-item';
+      div.innerHTML = `
+        <div class="icon-box">
+          <i class="fas ${item.icon}"></i>
+        </div>
+        <div class="name">${item.name}</div>
+        <div class="price">
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d0, var(--gold) 55%, #b8860b); box-shadow: 0 0 8px #ffcf5caa;"></span>
+          ${item.price}
+        </div>
+      `;
+      div.onclick = () => buyItem(item);
+      shopGrid.appendChild(div);
+    });
+  }
+
+  function buyItem(item){
+    if(coins >= item.price){
+      coins -= item.price;
+      item.owned = true;
+      localStorage.setItem('coins', coins);
+      updateCoinDisplay();
+      showToast(`Purchased ${item.name}!`);
+      renderShop();
+    } else {
+      showToast(`Need ${item.price - coins} more coins`);
+    }
+  }
+
+  // ===== MISSIONS =====
+  function renderMissions(){
+    const list = document.getElementById('missionsList');
+    list.innerHTML = '';
+    missions.forEach(m => {
+      const pct = Math.min(100, (m.progress / m.target) * 100);
+      const div = document.createElement('div');
+      div.className = 'mission-item';
+      div.innerHTML = `
+        <div class="mission-header">
+          <div class="mission-title">${m.title}</div>
+          <div class="mission-reward">
+            <i class="fas fa-coins" style="font-size: 10px;"></i>
+            +${m.reward}
+          </div>
+        </div>
+        <div class="mission-progress">
+          <div class="mission-bar" style="width: ${pct}%"></div>
+        </div>
+        <div style="font-size: 11px; color: var(--text-dim); margin-top: 6px;">${m.progress}/${m.target}</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  // ===== ACHIEVEMENTS =====
+  function renderAchievements(){
+    const list = document.getElementById('achievementsList');
+    list.innerHTML = '';
+    achievements.forEach(a => {
+      const div = document.createElement('div');
+      div.className = 'shop-item' + (a.unlocked ? '' : ' opacity-50');
+      div.innerHTML = `
+        <div class="icon-box">
+          <i class="fas ${a.icon}"></i>
+        </div>
+        <div class="name">${a.title}</div>
+        <div style="font-size: 11px; color: var(--text-dim); margin-top: 4px;">${a.desc}</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  // ===== LEADERBOARD =====
+  function renderLeaderboard(){
+    const list = document.getElementById('leaderboardList');
+    list.innerHTML = '';
+    leaderboard[0].score = best;
+    leaderboard.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'leaderboard-item';
+      const rankIcon = item.rank === 1 ? 'fa-crown' : item.rank === 2 ? 'fa-medal' : 'fa-user';
+      div.innerHTML = `
+        <div class="leaderboard-rank">
+          <i class="fas ${rankIcon}"></i>
+        </div>
+        <div class="leaderboard-name">${item.name}</div>
+        <div class="leaderboard-score">${item.score}</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  // ===== PROFILE =====
+  function renderProfile(){
+    document.getElementById('profileName').textContent = 'Player';
+    document.getElementById('profileLevel').textContent = 'Level ' + Math.floor(best / 500 + 1);
+    document.getElementById('profileXP').textContent = (best % 500).toString();
+    document.getElementById('profileCoins').textContent = coins;
+    document.getElementById('profileGames').textContent = gamesPlayed;
+    document.getElementById('profileBest').textContent = best;
+  }
+
+  // ===== MATCH HISTORY =====
+  function renderMatchHistory(){
+    const list = document.getElementById('matchHistoryList');
+    list.innerHTML = '';
+    for(let i = 0; i < 5; i++){
+      const score = Math.floor(Math.random() * best + 100);
+      const div = document.createElement('div');
+      div.className = 'match-item';
+      div.innerHTML = `
+        <div class="match-info">
+          <div class="match-score">${score}</div>
+          <div class="match-details">
+            <i class="fas fa-fire"></i> Combo: x${Math.floor(Math.random() * 10 + 1)}
+          </div>
+          <div class="match-date">Today at ${Math.floor(Math.random() * 23 + 1)}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}</div>
+        </div>
+      `;
+      list.appendChild(div);
+    }
+  }
+
+  // ===== DAILY REWARDS =====
+  function renderDailyRewards(){
+    const grid = document.getElementById('dailyRewardGrid');
+    grid.innerHTML = '';
+    for(let i = 1; i <= 7; i++){
+      const div = document.createElement('div');
+      div.className = 'daily-reward-item' + (i <= 3 ? ' claimed' : '');
+      div.innerHTML = `
+        <div class="daily-reward-day">Day ${i}</div>
+        <div class="daily-reward-icon">🎁</div>
+        <div class="daily-reward-coins">${50 * i}</div>
+      `;
+      grid.appendChild(div);
+    }
+  }
+
+  // ===== EVENTS =====
+  function renderEvents(){
+    const list = document.getElementById('eventsList');
+    list.innerHTML = '';
+    events.forEach(e => {
+      const div = document.createElement('div');
+      div.className = 'event-item';
+      div.innerHTML = `
+        <div class="event-title">${e.title}</div>
+        <div class="event-desc">${e.desc}</div>
+        <div class="event-timer">
+          <i class="fas fa-hourglass-end"></i>
+          Ends in ${e.timer}
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  // ===== FAQ =====
+  function renderFAQ(){
+    const list = document.getElementById('faqList');
+    list.innerHTML = '';
+    faqs.forEach((f, idx) => {
+      const div = document.createElement('div');
+      div.className = 'faq-item';
+      div.innerHTML = `
+        <div class="faq-question">
+          <span>${f.q}</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">${f.a}</div>
+      `;
+      div.onclick = () => div.classList.toggle('open');
+      list.appendChild(div);
+    });
+  }
+
+  // ===== SETTINGS =====
+  window.toggleSetting = function(el, setting){
+    el.classList.toggle('on');
+    localStorage.setItem('setting_' + setting, el.classList.contains('on'));
+  };
+
+  window.clearAllData = function(){
+    if(confirm('Are you sure? This will clear all progress!')){
+      localStorage.clear();
+      location.reload();
+    }
+  };
+
+  // ===== EVENT LISTENERS =====
+  document.getElementById('claimBtn').addEventListener('click', claimCoins);
+  document.getElementById('restartBtn').addEventListener('click', restart);
+  document.getElementById('playAgainBtn').addEventListener('click', () => {
+    restart();
+    navigateTo('game');
+  });
+
+  // Initialize
+  init();
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"e3c1c9af36de41759418005494a48906","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
